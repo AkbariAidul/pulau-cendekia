@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pulau Cendekia - Game Edukasi untuk Anak">
+    <meta name="theme-color" content="#ffffff">
+    <title>Pulau Cendekia</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pulau Cendekia">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- VIEW 1: Profile Selection Screen -->
+    <div id="profileView" class="min-h-screen flex items-center justify-center p-6">
+        <div class="max-w-4xl w-full">
+            <!-- Title -->
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-12">
+                Siapa yang mau bermain hari ini?
+            </h1>
+            
+            <!-- Profile Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: TK -->
+                <div onclick="selectProfile('TK')" 
+                     class="bg-white rounded-3xl p-8 shadow-md hover:shadow-lg transition-all cursor-pointer transform hover:-translate-y-1">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🧩</div>
+                        <h2 class="text-xl font-semibold text-gray-800 mb-2">Adik TK</h2>
+                        <p class="text-sm text-gray-500">Mudah & Menyenangkan</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Kelas 2 -->
+                <div onclick="selectProfile('Kelas 2')" 
+                     class="bg-white rounded-3xl p-8 shadow-md hover:shadow-lg transition-all cursor-pointer transform hover:-translate-y-1">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">📚</div>
+                        <h2 class="text-xl font-semibold text-gray-800 mb-2">Adik Kelas 2</h2>
+                        <p class="text-sm text-gray-500">Tantangan Sedang</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Kelas 4 -->
+                <div onclick="selectProfile('Kelas 4')" 
+                     class="bg-white rounded-3xl p-8 shadow-md hover:shadow-lg transition-all cursor-pointer transform hover:-translate-y-1">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🚀</div>
+                        <h2 class="text-xl font-semibold text-gray-800 mb-2">Adik Kelas 4</h2>
+                        <p class="text-sm text-gray-500">Level Lanjutan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 2: Main Hub / Lobby Screen -->
+    <div id="hubView" class="hidden min-h-screen">
+        <div id="lobbyScreen">
+        <!-- Custom Header -->
+        <div class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Left: Avatar & Greeting -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-white text-xl">
+                            👤
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Halo,</p>
+                            <p class="font-semibold text-gray-800" id="playerName">Penjelajah!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Coin Balance -->
+                    <div class="bg-yellow-50 rounded-full px-4 py-2 flex items-center gap-2">
+                        <span class="text-xl">🪙</span>
+                        <span class="font-semibold text-gray-800" id="coinBalance">150</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-blue-400 to-purple-400 rounded-3xl p-8 md:p-12 shadow-md mb-8">
+                <div class="text-white">
+                    <h1 class="text-3xl md:text-4xl font-bold mb-3">Selamat Datang di Pulau Cendekia! 🏝️</h1>
+                    <p class="text-lg opacity-90 mb-6">Jelajahi pulau-pulau penuh petualangan dan asah kemampuanmu!</p>
+                    <button class="bg-white text-purple-600 font-semibold px-6 py-3 rounded-2xl hover:shadow-lg transition-all">
+                        Mulai Petualangan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mini-Games Section -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Pilih Pulau Petualangan</h2>
+                <p class="text-gray-600 mb-6">Geser untuk melihat lebih banyak pulau</p>
+            </div>
+
+            <!-- Horizontal Scrolling Container -->
+            <div class="overflow-x-auto hide-scrollbar pb-4">
+                <div class="flex gap-6 min-w-max">
+                    <!-- Island Card 1 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all w-72">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pulau Logika</h3>
+                        <p class="text-sm text-gray-600 mb-4">Asah kemampuan berpikir logis dengan teka-teki seru!</p>
+                        <button onclick="startGame('logika')" class="w-full bg-blue-400 text-white font-semibold py-3 rounded-2xl hover:bg-blue-500 transition-all">
+                            Mainkan
+                        </button>
+                    </div>
+
+                    <!-- Island Card 2 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all w-72">
+                        <div class="text-5xl mb-4">🔢</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pulau Hitung</h3>
+                        <p class="text-sm text-gray-600 mb-4">Latih kemampuan matematika dengan cara yang menyenangkan!</p>
+                        <button onclick="startGame('hitung')" class="w-full bg-green-400 text-white font-semibold py-3 rounded-2xl hover:bg-green-500 transition-all">
+                            Mainkan
+                        </button>
+                    </div>
+
+                    <!-- Island Card 3 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all w-72">
+                        <div class="text-5xl mb-4">🔷</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pulau Bentuk</h3>
+                        <p class="text-sm text-gray-600 mb-4">Kenali berbagai bentuk dan pola dengan permainan interaktif!</p>
+                        <button onclick="startGame('bentuk')" class="w-full bg-purple-400 text-white font-semibold py-3 rounded-2xl hover:bg-purple-500 transition-all">
+                            Mainkan
+                        </button>
+                    </div>
+
+                    <!-- Island Card 4 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all w-72">
+                        <div class="text-5xl mb-4">🎨</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pulau Warna</h3>
+                        <p class="text-sm text-gray-600 mb-4">Belajar mengenal warna dan kombinasi yang indah!</p>
+                        <button onclick="startGame('warna')" class="w-full bg-orange-400 text-white font-semibold py-3 rounded-2xl hover:bg-orange-500 transition-all">
+                            Mainkan
+                        </button>
+                    </div>
+
+                    <!-- Island Card 5 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-lg transition-all w-72">
+                        <div class="text-5xl mb-4">📖</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pulau Kata</h3>
+                        <p class="text-sm text-gray-600 mb-4">Tingkatkan kemampuan membaca dan menulis dengan seru!</p>
+                        <button onclick="startGame('kata')" class="w-full bg-pink-400 text-white font-semibold py-3 rounded-2xl hover:bg-pink-500 transition-all">
+                            Mainkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="mt-8">
+                <button onclick="backToProfile()" 
+                        class="text-gray-600 hover:text-gray-800 font-medium flex items-center gap-2 transition-all">
+                    <span>←</span>
+                    <span>Ganti Pemain</span>
+                </button>
+            </div>
+        </div>
+        </div>
+
+        <!-- GAME SCREENS -->
+        <!-- Game 1: Pulau Logika -->
+        <div id="gameLogika" class="hidden min-h-screen p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">🧠 Pulau Logika</h2>
+                        <button onclick="backToLobby()" class="text-gray-600 hover:text-gray-800">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-6">Temukan pola yang hilang!</p>
+                    
+                    <div id="logikaQuestion" class="text-center mb-8">
+                        <div id="logikaPattern" class="flex justify-center gap-4 mb-8 flex-wrap"></div>
+                        <div id="logikaOptions" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-lg font-semibold text-gray-800">Skor: <span id="logikaScore">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 2: Pulau Hitung -->
+        <div id="gameHitung" class="hidden min-h-screen p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">🔢 Pulau Hitung</h2>
+                        <button onclick="backToLobby()" class="text-gray-600 hover:text-gray-800">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-6">Selesaikan soal matematika!</p>
+                    
+                    <div class="text-center mb-8">
+                        <div id="hitungQuestion" class="text-4xl font-bold text-gray-800 mb-8"></div>
+                        <div id="hitungOptions" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-lg font-semibold text-gray-800">Skor: <span id="hitungScore">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 3: Pulau Bentuk -->
+        <div id="gameBentuk" class="hidden min-h-screen p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">🔷 Pulau Bentuk</h2>
+                        <button onclick="backToLobby()" class="text-gray-600 hover:text-gray-800">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-6">Cocokkan bentuk yang sama!</p>
+                    
+                    <div class="text-center mb-8">
+                        <p class="text-gray-600 mb-4">Cari bentuk yang sama dengan ini:</p>
+                        <div id="bentukTarget" class="flex justify-center mb-8"></div>
+                        <div id="bentukOptions" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-lg font-semibold text-gray-800">Skor: <span id="bentukScore">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 4: Pulau Warna -->
+        <div id="gameWarna" class="hidden min-h-screen p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">🎨 Pulau Warna</h2>
+                        <button onclick="backToLobby()" class="text-gray-600 hover:text-gray-800">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-6">Pilih warna yang benar!</p>
+                    
+                    <div class="text-center mb-8">
+                        <p id="warnaQuestion" class="text-2xl font-bold text-gray-800 mb-8"></p>
+                        <div id="warnaOptions" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-lg font-semibold text-gray-800">Skor: <span id="warnaScore">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 5: Pulau Kata -->
+        <div id="gameKata" class="hidden min-h-screen p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">📖 Pulau Kata</h2>
+                        <button onclick="backToLobby()" class="text-gray-600 hover:text-gray-800">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-6">Susun huruf menjadi kata!</p>
+                    
+                    <div class="text-center mb-8">
+                        <div class="text-5xl mb-4" id="kataEmoji"></div>
+                        <p class="text-gray-600 mb-4">Susun huruf ini:</p>
+                        <div id="kataScrambled" class="text-3xl font-bold text-gray-800 mb-8 tracking-wider"></div>
+                        <div id="kataOptions" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-lg font-semibold text-gray-800">Skor: <span id="kataScore">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentLevel = 'TK';
+        let coins = 150;
+
+        // Profile selection logic
+        function selectProfile(level) {
+            currentLevel = level;
+            document.getElementById('profileView').classList.add('hidden');
+            document.getElementById('hubView').classList.remove('hidden');
+            document.getElementById('lobbyScreen').classList.remove('hidden');
+            
+            const playerNameEl = document.getElementById('playerName');
+            if (level === 'TK') {
+                playerNameEl.textContent = 'Adik TK!';
+            } else if (level === 'Kelas 2') {
+                playerNameEl.textContent = 'Adik Kelas 2!';
+            } else if (level === 'Kelas 4') {
+                playerNameEl.textContent = 'Adik Kelas 4!';
+            }
+            
+            localStorage.setItem('selectedLevel', level);
+        }
+
+        // Back to profile selection
+        function backToProfile() {
+            document.getElementById('hubView').classList.add('hidden');
+            document.getElementById('profileView').classList.remove('hidden');
+        }
+
+        // Start game
+        function startGame(gameType) {
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            
+            if (gameType === 'logika') {
+                document.getElementById('gameLogika').classList.remove('hidden');
+                initLogikaGame();
+            } else if (gameType === 'hitung') {
+                document.getElementById('gameHitung').classList.remove('hidden');
+                initHitungGame();
+            } else if (gameType === 'bentuk') {
+                document.getElementById('gameBentuk').classList.remove('hidden');
+                initBentukGame();
+            } else if (gameType === 'warna') {
+                document.getElementById('gameWarna').classList.remove('hidden');
+                initWarnaGame();
+            } else if (gameType === 'kata') {
+                document.getElementById('gameKata').classList.remove('hidden');
+                initKataGame();
+            }
+        }
+
+        // Back to lobby
+        function backToLobby() {
+            document.getElementById('gameLogika').classList.add('hidden');
+            document.getElementById('gameHitung').classList.add('hidden');
+            document.getElementById('gameBentuk').classList.add('hidden');
+            document.getElementById('gameWarna').classList.add('hidden');
+            document.getElementById('gameKata').classList.add('hidden');
+            document.getElementById('lobbyScreen').classList.remove('hidden');
+        }
+
+        // Add coins
+        function addCoins(amount) {
+            coins += amount;
+            document.getElementById('coinBalance').textContent = coins;
+            localStorage.setItem('coinBalance', coins);
+        }
+
+        // ===== GAME 1: PULAU LOGIKA =====
+        let logikaScore = 0;
+        const logikaPatterns = {
+            'TK': [
+                { pattern: ['🔴', '🔵', '🔴', '🔵', '?'], answer: '🔴', options: ['🔴', '🔵', '🟢', '🟡'] },
+                { pattern: ['⭐', '⭐', '❤️', '⭐', '⭐', '?'], answer: '❤️', options: ['⭐', '❤️', '🌟', '💙'] },
+                { pattern: ['🐶', '🐱', '🐶', '🐱', '?'], answer: '🐶', options: ['🐶', '🐱', '🐭', '🐹'] }
+            ],
+            'Kelas 2': [
+                { pattern: ['1', '2', '3', '4', '?'], answer: '5', options: ['5', '6', '4', '3'] },
+                { pattern: ['🔴', '🔴', '🔵', '🔴', '🔴', '?'], answer: '🔵', options: ['🔴', '🔵', '🟢', '🟡'] },
+                { pattern: ['A', 'B', 'C', 'D', '?'], answer: 'E', options: ['E', 'F', 'D', 'C'] }
+            ],
+            'Kelas 4': [
+                { pattern: ['2', '4', '6', '8', '?'], answer: '10', options: ['10', '12', '9', '11'] },
+                { pattern: ['🔴', '🔵', '🔵', '🔴', '🔵', '🔵', '?'], answer: '🔴', options: ['🔴', '🔵', '🟢', '🟡'] },
+                { pattern: ['1', '4', '9', '16', '?'], answer: '25', options: ['25', '20', '24', '30'] }
+            ]
+        };
+
+        function initLogikaGame() {
+            logikaScore = 0;
+            document.getElementById('logikaScore').textContent = logikaScore;
+            nextLogikaQuestion();
+        }
+
+        function nextLogikaQuestion() {
+            const patterns = logikaPatterns[currentLevel];
+            const question = patterns[Math.floor(Math.random() * patterns.length)];
+            
+            const patternDiv = document.getElementById('logikaPattern');
+            patternDiv.innerHTML = '';
+            question.pattern.forEach(item => {
+                const span = document.createElement('div');
+                span.className = 'text-4xl bg-slate-100 rounded-2xl p-4 w-20 h-20 flex items-center justify-center';
+                span.textContent = item;
+                patternDiv.appendChild(span);
+            });
+            
+            const optionsDiv = document.getElementById('logikaOptions');
+            optionsDiv.innerHTML = '';
+            question.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-blue-100 hover:bg-blue-200 text-3xl p-6 rounded-2xl transition-all';
+                btn.textContent = option;
+                btn.onclick = () => checkLogikaAnswer(option, question.answer);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkLogikaAnswer(selected, correct) {
+            if (selected === correct) {
+                logikaScore += 10;
+                addCoins(5);
+                document.getElementById('logikaScore').textContent = logikaScore;
+                showFeedback('Benar! 🎉', 'success');
+                setTimeout(nextLogikaQuestion, 1000);
+            } else {
+                showFeedback('Coba lagi! 💪', 'error');
+            }
+        }
+
+        // ===== GAME 2: PULAU HITUNG =====
+        let hitungScore = 0;
+
+        function initHitungGame() {
+            hitungScore = 0;
+            document.getElementById('hitungScore').textContent = hitungScore;
+            nextHitungQuestion();
+        }
+
+        function nextHitungQuestion() {
+            let num1, num2, operator, answer;
+            
+            if (currentLevel === 'TK') {
+                num1 = Math.floor(Math.random() * 5) + 1;
+                num2 = Math.floor(Math.random() * 5) + 1;
+                operator = '+';
+                answer = num1 + num2;
+            } else if (currentLevel === 'Kelas 2') {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * 10) + 1;
+                operator = Math.random() > 0.5 ? '+' : '-';
+                answer = operator === '+' ? num1 + num2 : num1 - num2;
+                if (answer < 0) {
+                    [num1, num2] = [num2, num1];
+                    answer = num1 - num2;
+                }
+            } else {
+                num1 = Math.floor(Math.random() * 12) + 1;
+                num2 = Math.floor(Math.random() * 12) + 1;
+                const ops = ['+', '-', '×'];
+                operator = ops[Math.floor(Math.random() * ops.length)];
+                if (operator === '+') answer = num1 + num2;
+                else if (operator === '-') {
+                    if (num1 < num2) [num1, num2] = [num2, num1];
+                    answer = num1 - num2;
+                } else answer = num1 * num2;
+            }
+            
+            document.getElementById('hitungQuestion').textContent = `${num1} ${operator} ${num2} = ?`;
+            
+            const options = generateOptions(answer, 4);
+            const optionsDiv = document.getElementById('hitungOptions');
+            optionsDiv.innerHTML = '';
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-green-100 hover:bg-green-200 text-2xl font-bold p-6 rounded-2xl transition-all';
+                btn.textContent = option;
+                btn.onclick = () => checkHitungAnswer(option, answer);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkHitungAnswer(selected, correct) {
+            if (selected === correct) {
+                hitungScore += 10;
+                addCoins(5);
+                document.getElementById('hitungScore').textContent = hitungScore;
+                showFeedback('Hebat! 🌟', 'success');
+                setTimeout(nextHitungQuestion, 1000);
+            } else {
+                showFeedback('Coba lagi! 🤔', 'error');
+            }
+        }
+
+        // ===== GAME 3: PULAU BENTUK =====
+        let bentukScore = 0;
+        const shapes = [
+            { name: 'Lingkaran', svg: '<circle cx="50" cy="50" r="40" fill="currentColor"/>' },
+            { name: 'Persegi', svg: '<rect x="10" y="10" width="80" height="80" fill="currentColor"/>' },
+            { name: 'Segitiga', svg: '<polygon points="50,10 90,90 10,90" fill="currentColor"/>' },
+            { name: 'Bintang', svg: '<polygon points="50,5 61,35 92,35 67,55 78,85 50,65 22,85 33,55 8,35 39,35" fill="currentColor"/>' },
+            { name: 'Hati', svg: '<path d="M50,85 C50,85 20,60 20,40 C20,25 30,20 40,25 C45,28 50,35 50,35 C50,35 55,28 60,25 C70,20 80,25 80,40 C80,60 50,85 50,85 Z" fill="currentColor"/>' }
+        ];
+
+        function initBentukGame() {
+            bentukScore = 0;
+            document.getElementById('bentukScore').textContent = bentukScore;
+            nextBentukQuestion();
+        }
+
+        function nextBentukQuestion() {
+            const targetShape = shapes[Math.floor(Math.random() * shapes.length)];
+            const colors = ['text-blue-500', 'text-red-500', 'text-green-500', 'text-purple-500', 'text-orange-500'];
+            const targetColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const targetDiv = document.getElementById('bentukTarget');
+            targetDiv.innerHTML = `<svg class="${targetColor} w-32 h-32" viewBox="0 0 100 100">${targetShape.svg}</svg>`;
+            
+            const optionsDiv = document.getElementById('bentukOptions');
+            optionsDiv.innerHTML = '';
+            
+            let allShapes = [...shapes];
+            if (currentLevel === 'TK') {
+                allShapes = allShapes.slice(0, 3);
+            }
+            
+            const shuffled = [...allShapes].sort(() => Math.random() - 0.5).slice(0, 4);
+            if (!shuffled.includes(targetShape)) {
+                shuffled[0] = targetShape;
+                shuffled.sort(() => Math.random() - 0.5);
+            }
+            
+            shuffled.forEach(shape => {
+                const btn = document.createElement('button');
+                const optionColor = colors[Math.floor(Math.random() * colors.length)];
+                btn.className = 'bg-purple-100 hover:bg-purple-200 p-6 rounded-2xl transition-all';
+                btn.innerHTML = `<svg class="${optionColor} w-20 h-20 mx-auto" viewBox="0 0 100 100">${shape.svg}</svg>`;
+                btn.onclick = () => checkBentukAnswer(shape.name, targetShape.name);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkBentukAnswer(selected, correct) {
+            if (selected === correct) {
+                bentukScore += 10;
+                addCoins(5);
+                document.getElementById('bentukScore').textContent = bentukScore;
+                showFeedback('Sempurna! ✨', 'success');
+                setTimeout(nextBentukQuestion, 1000);
+            } else {
+                showFeedback('Coba lagi! 🎯', 'error');
+            }
+        }
+
+        // ===== GAME 4: PULAU WARNA =====
+        let warnaScore = 0;
+        const colors = [
+            { name: 'Merah', color: 'bg-red-500', text: 'text-red-500' },
+            { name: 'Biru', color: 'bg-blue-500', text: 'text-blue-500' },
+            { name: 'Hijau', color: 'bg-green-500', text: 'text-green-500' },
+            { name: 'Kuning', color: 'bg-yellow-400', text: 'text-yellow-400' },
+            { name: 'Ungu', color: 'bg-purple-500', text: 'text-purple-500' },
+            { name: 'Oranye', color: 'bg-orange-500', text: 'text-orange-500' },
+            { name: 'Pink', color: 'bg-pink-500', text: 'text-pink-500' }
+        ];
+
+        function initWarnaGame() {
+            warnaScore = 0;
+            document.getElementById('warnaScore').textContent = warnaScore;
+            nextWarnaQuestion();
+        }
+
+        function nextWarnaQuestion() {
+            let availableColors = currentLevel === 'TK' ? colors.slice(0, 4) : colors;
+            const targetColor = availableColors[Math.floor(Math.random() * availableColors.length)];
+            
+            document.getElementById('warnaQuestion').textContent = `Pilih warna ${targetColor.name}`;
+            
+            const optionsDiv = document.getElementById('warnaOptions');
+            optionsDiv.innerHTML = '';
+            
+            const shuffled = [...availableColors].sort(() => Math.random() - 0.5).slice(0, 4);
+            if (!shuffled.includes(targetColor)) {
+                shuffled[0] = targetColor;
+                shuffled.sort(() => Math.random() - 0.5);
+            }
+            
+            shuffled.forEach(color => {
+                const btn = document.createElement('button');
+                btn.className = `${color.color} hover:opacity-80 p-12 rounded-2xl transition-all shadow-md`;
+                btn.onclick = () => checkWarnaAnswer(color.name, targetColor.name);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkWarnaAnswer(selected, correct) {
+            if (selected === correct) {
+                warnaScore += 10;
+                addCoins(5);
+                document.getElementById('warnaScore').textContent = warnaScore;
+                showFeedback('Bagus sekali! 🎨', 'success');
+                setTimeout(nextWarnaQuestion, 1000);
+            } else {
+                showFeedback('Coba lagi! 🌈', 'error');
+            }
+        }
+
+        // ===== GAME 5: PULAU KATA =====
+        let kataScore = 0;
+        const words = {
+            'TK': [
+                { word: 'BOLA', emoji: '⚽' },
+                { word: 'KUCING', emoji: '🐱' },
+                { word: 'BUNGA', emoji: '🌸' },
+                { word: 'MOBIL', emoji: '🚗' }
+            ],
+            'Kelas 2': [
+                { word: 'SEKOLAH', emoji: '🏫' },
+                { word: 'PENSIL', emoji: '✏️' },
+                { word: 'BUKU', emoji: '📚' },
+                { word: 'MATAHARI', emoji: '☀️' }
+            ],
+            'Kelas 4': [
+                { word: 'PERPUSTAKAAN', emoji: '📖' },
+                { word: 'KOMPUTER', emoji: '💻' },
+                { word: 'MATEMATIKA', emoji: '🔢' },
+                { word: 'PETUALANGAN', emoji: '🗺️' }
+            ]
+        };
+
+        function initKataGame() {
+            kataScore = 0;
+            document.getElementById('kataScore').textContent = kataScore;
+            nextKataQuestion();
+        }
+
+        function nextKataQuestion() {
+            const wordList = words[currentLevel];
+            const target = wordList[Math.floor(Math.random() * wordList.length)];
+            
+            document.getElementById('kataEmoji').textContent = target.emoji;
+            
+            const scrambled = target.word.split('').sort(() => Math.random() - 0.5).join(' ');
+            document.getElementById('kataScrambled').textContent = scrambled;
+            
+            const wrong1 = target.word.split('').sort(() => Math.random() - 0.5).join('');
+            const wrong2 = target.word.split('').reverse().join('');
+            
+            const options = [target.word, wrong1, wrong2].filter((v, i, a) => a.indexOf(v) === i);
+            while (options.length < 3) {
+                options.push(target.word.split('').sort(() => Math.random() - 0.5).join(''));
+            }
+            options.sort(() => Math.random() - 0.5);
+            
+            const optionsDiv = document.getElementById('kataOptions');
+            optionsDiv.innerHTML = '';
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'bg-pink-100 hover:bg-pink-200 text-xl font-bold p-6 rounded-2xl transition-all';
+                btn.textContent = option;
+                btn.onclick = () => checkKataAnswer(option, target.word);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkKataAnswer(selected, correct) {
+            if (selected === correct) {
+                kataScore += 10;
+                addCoins(5);
+                document.getElementById('kataScore').textContent = kataScore;
+                showFeedback('Pintar! 📚', 'success');
+                setTimeout(nextKataQuestion, 1000);
+            } else {
+                showFeedback('Coba lagi! 💡', 'error');
+            }
+        }
+
+        // ===== HELPER FUNCTIONS =====
+        function generateOptions(correct, count) {
+            const options = [correct];
+            while (options.length < count) {
+                const offset = Math.floor(Math.random() * 10) - 5;
+                const option = correct + offset;
+                if (option > 0 && !options.includes(option)) {
+                    options.push(option);
+                }
+            }
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        function showFeedback(message, type) {
+            const feedback = document.createElement('div');
+            feedback.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-2xl text-white font-semibold text-lg shadow-lg z-50 ${type === 'success' ? 'bg-green-500' : 'bg-orange-500'}`;
+            feedback.textContent = message;
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 1500);
+        }
+
+        // Initialize coin balance from localStorage if exists
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedCoins = localStorage.getItem('coinBalance');
+            if (savedCoins) {
+                coins = parseInt(savedCoins);
+                document.getElementById('coinBalance').textContent = coins;
+            }
+        });
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>
